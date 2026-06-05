@@ -1,25 +1,63 @@
 {
   "expo": {
-    "name": "hug-app-mobile",
-    "slug": "hug-app-mobile",
+    "name": "Hug Software",
+    "slug": "hug-software",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
+    "scheme": "hugsoftware",
     "userInterfaceStyle": "light",
+    "splash": {
+      "backgroundColor": "#201E4B"
+    },
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": false,
+      "bundleIdentifier": "com.hugsoftware.app",
+      "infoPlist": {
+        "NSLocationWhenInUseUsageDescription": "Necessário para fazer check-in no evento.",
+        "NSCameraUsageDescription": "Necessário para escanear QR Code de check-in."
+      }
     },
     "android": {
+      "package": "com.hugsoftware.app",
       "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
-        "foregroundImage": "./assets/android-icon-foreground.png",
-        "backgroundImage": "./assets/android-icon-background.png",
-        "monochromeImage": "./assets/android-icon-monochrome.png"
+        "foregroundImage": "./assets/icon.png",
+        "backgroundColor": "#201E4B"
       },
+      "permissions": [
+        "android.permission.ACCESS_FINE_LOCATION",
+        "android.permission.ACCESS_COARSE_LOCATION",
+        "android.permission.CAMERA"
+      ],
       "predictiveBackGestureEnabled": false
     },
     "web": {
       "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-secure-store",
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "Necessário para fazer check-in no evento."
+        }
+      ],
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Necessário para escanear QR Code de check-in."
+        }
+      ],
+      [
+        "expo-notifications",
+        {
+          "color": "#9156F1"
+        }
+      ]
+    ],
+    "experiments": {
+      "typedRoutes": true
     }
   }
 }
